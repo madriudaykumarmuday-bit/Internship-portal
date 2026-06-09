@@ -1,0 +1,10 @@
+{
+  "name": "UAB Tech Portal",
+  "description": "Premium Full Stack Internship Application and Management Portal for UAB Tech Innovations.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

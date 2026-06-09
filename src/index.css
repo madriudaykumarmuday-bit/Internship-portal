@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand-bg: #f7f7f2;
+  --color-brand-text: #1a1a1a;
+  --color-brand-accent: #ff4d00;
+  --color-brand-muted: #a1a19a;
+  --color-brand-sub: #6a6a60;
+  
+  --color-glass-base: rgba(247, 247, 242, 0.85);
+  --color-glass-border: rgba(161, 161, 154, 0.25);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-text);
+    background-image: none !important; /* Clean professional solid minimalist background or exact mesh */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+  
+  h1, h2, h3, h4, #header-brand-title, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.012em;
+  }
+}
+
+/* Frosted Glass Custom Utilities matching Warm Swiss-Minimal style */
+.glass {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(161, 161, 154, 0.25) !important;
+}
+
+.glass-header {
+  background: rgba(247, 247, 242, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-b: 1px solid rgba(161, 161, 154, 0.15) !important;
+}
+
+.glass-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.glass-hover:hover {
+  background: #ffffff !important;
+  border-color: var(--color-brand-accent) !important;
+  box-shadow: 0 10px 25px rgba(255, 77, 0, 0.08) !important;
+  transform: translateY(-2px) !important;
+}
+
+.mesh-bg {
+  background-color: #f7f7f2 !important;
+  background-image: radial-gradient(at 0% 0%, rgba(255, 77, 0, 0.02) 0, transparent 65%), 
+                    radial-gradient(at 100% 0%, rgba(161, 161, 154, 0.04) 0, transparent 65%), 
+                    radial-gradient(at 50% 100%, rgba(255, 77, 0, 0.03) 0, transparent 65%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Specific text overrides for solid readability inside White/Cream panels */
+.glass h1, .glass h2, .glass h3, .glass h4, .glass .font-bold {
+  color: var(--color-brand-text) !important; 
+}
+.glass p, .glass .text-slate-300, .glass .text-slate-350, .glass .text-slate-400, .glass .text-slate-450 {
+  color: var(--color-brand-sub) !important; 
+}
+.glass .border-white\/10 {
+  border-color: rgba(161, 161, 154, 0.2) !important;
+}
+.glass .divide-white\/5 {
+  background-color: transparent !important;
+}
+
+/* Style overrides for inputs and widgets to align perfectly */
+.glass .bg-white\/5 {
+  background: rgba(255, 77, 0, 0.06) !important;
+  color: var(--color-brand-accent) !important;
+  border: 1px solid rgba(255, 77, 0, 0.18) !important;
+}
+.glass .bg-white\/5:hover {
+  background: var(--color-brand-accent) !important;
+  color: #ffffff !important;
+}
+
+.glass input, .glass select, .glass textarea {
+  background: #ffffff !important;
+  color: var(--color-brand-text) !important;
+  border: 1px solid rgba(161, 161, 154, 0.35) !important;
+}
+.glass input::placeholder, .glass textarea::placeholder {
+  color: var(--color-brand-muted) !important;
+}
+.glass input:focus, .glass select:focus, .glass textarea:focus {
+  border-color: var(--color-brand-accent) !important;
+  box-shadow: 0 0 0 2px rgba(255, 77, 0, 0.1) !important;
+}
+
+.royal-gradient {
+  background: linear-gradient(135deg, #ff4c00 0%, #ff7300 40%, #e60000 80%, #ff4c00 100%) !important;
+  background-size: 300% auto !important;
+  background-position: left center !important;
+  position: relative !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+.royal-gradient:hover {
+  background-position: right center !important;
+  box-shadow: 0 12px 30px rgba(255, 77, 0, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+.royal-gradient::after {
+  content: "" !important;
+  position: absolute !important;
+  top: -50% !important;
+  left: -60% !important;
+  width: 30% !important;
+  height: 200% !important;
+  background: rgba(255, 255, 255, 0.22) !important;
+  transform: rotate(35deg) !important;
+  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.royal-gradient:hover::after {
+  left: 140% !important;
+}
+
+.glass-btn-interactive {
+  background: #ffffff !important;
+  color: var(--color-brand-text) !important;
+  border: 1px solid rgba(161, 161, 154, 0.35) !important;
+  position: relative !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+.glass-btn-interactive:hover {
+  color: var(--color-brand-accent) !important;
+  border-color: var(--color-brand-accent) !important;
+  box-shadow: 0 8px 24px rgba(255, 77, 0, 0.08) !important;
+  transform: translateY(-1.5px) !important;
+}
+
+.glass-btn-interactive::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(135deg, rgba(255, 77, 0, 0.03) 0%, rgba(255, 77, 0, 0.09) 100%) !important;
+  opacity: 0 !important;
+  transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  z-index: -1 !important;
+}
+
+.glass-btn-interactive:hover::after {
+  opacity: 1 !important;
+}
+
+.glass-btn-interactive::before {
+  content: "" !important;
+  position: absolute !important;
+  top: -50% !important;
+  left: -60% !important;
+  width: 30% !important;
+  height: 200% !important;
+  background: rgba(255, 77, 0, 0.1) !important;
+  transform: rotate(35deg) !important;
+  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.glass-btn-interactive:hover::before {
+  left: 140% !important;
+}
+
+.accent-glow {
+  box-shadow: 0 10px 30px rgba(255, 77, 0, 0.05) !important;
+}
+
+.scroller::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.scroller::-webkit-scrollbar-track {
+  background: rgba(161, 161, 154, 0.1);
+}
+
+.scroller::-webkit-scrollbar-thumb {
+  background: var(--color-brand-muted);
+  border-radius: 9999px;
+}
+
+.scroller::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-sub);
+}
+
+/* Custom premium slow spin animation for certificate seal */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Custom styles for printing certificate nicely on full A4 Landscape */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-diploma-wrapper, #printable-diploma-wrapper * {
+    visibility: visible;
+  }
+  #printable-diploma-wrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+    background-color: white !important;
+  }
+  header, footer, button, nav, #student-nav-panel {
+    display: none !important;
+  }
+}
